@@ -69,9 +69,10 @@
     figcaption { font-size: .85rem; color: var(--link); line-height: 1.45; }
 
     .proj-media { position: relative; padding-bottom: 2rem; }
-    .proj-media > img { width: 88%; height: auto; border-radius: 10px; box-shadow: var(--shadow); }
-    .proj:nth-child(even) .proj-media > img { margin-left: auto; }
-    .proj-media > img.portrait { width: 62%; }
+    .proj-media > .main-pin { width: 88%; }
+    .main-pin img { width: 100%; height: auto; border-radius: 10px; box-shadow: var(--shadow); }
+    .proj:nth-child(even) .proj-media > .main-pin { margin-left: auto; }
+    .proj-media > .main-pin.portrait { width: 62%; }
 
     /* Second piece of media pinned over the corner of the main one, slightly crooked */
     .proj-media .side { position: absolute; width: 44%; right: 0; bottom: 0; z-index: 2; margin: 0; rotate: 2deg; transition: rotate .3s, scale .3s; }
@@ -257,7 +258,9 @@
 
         <article class="proj proj-quad">
           <div class="proj-media">
-            <img src="images/quad-main.jpg" alt="The 3D-printed quadruped robot standing on a rug" />
+            <figure class="main-pin pin">
+              <img src="images/quad-main.jpg" alt="The 3D-printed quadruped robot standing on a rug" />
+            </figure>
             <figure class="side walk pin">
               <video src="videos/quad-walking.mp4" autoplay muted loop playsinline aria-label="The quadruped walking across the floor"></video>
               <figcaption>Walking</figcaption>
@@ -288,7 +291,9 @@
 
         <article class="proj proj-arm">
           <div class="proj-media">
-            <img src="images/FETTUCINEFinal-web.jpg" alt="F.E.T.T.U.C.C.I.N.E cable-driven robotic arm on its motor base" />
+            <figure class="main-pin pin">
+              <img src="images/FETTUCINEFinal-web.jpg" alt="F.E.T.T.U.C.C.I.N.E cable-driven robotic arm on its motor base" />
+            </figure>
             <figure class="side proto pin">
               <video src="videos/arm-moving.mp4" autoplay muted loop playsinline aria-label="Early prototype of the arm moving"></video>
               <figcaption>Early prototype</figcaption>
@@ -450,7 +455,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img class="portrait" src="images/launcher-cad.jpg" alt="CAD of the flywheel-based ball shooter" />
+            <figure class="main-pin pin portrait">
+              <img src="images/launcher-cad.jpg" alt="CAD of the flywheel-based ball shooter" />
+            </figure>
             <figure class="side pin" style="width:50%">
               <video src="videos/launcher-prototype.mp4" autoplay muted loop playsinline aria-label="Prototype shooter launching a ball"></video>
             </figure>
@@ -467,7 +474,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img src="images/DriveTrainLight.jpg" alt="FRC swerve drivetrain" />
+            <figure class="main-pin pin">
+              <img src="images/DriveTrainLight.jpg" alt="FRC swerve drivetrain" />
+            </figure>
             <figure class="side pin" style="width:50%">
               <video src="videos/drivetrain.mp4" autoplay muted loop playsinline aria-label="Swerve drivetrain driving on the field"></video>
             </figure>
@@ -485,7 +494,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img src="images/RocketLauncher.png" alt="Butane-fueled PVC cannon" />
+            <figure class="main-pin pin">
+              <img src="images/RocketLauncher.png" alt="Butane-fueled PVC cannon" />
+            </figure>
           </div>
           <div>
             <h3>PVC Cannon</h3>
@@ -500,7 +511,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img src="images/rocketEngine.png" alt="PVC rocket engine test" />
+            <figure class="main-pin pin">
+              <img src="images/rocketEngine.png" alt="PVC rocket engine test" />
+            </figure>
             <figure class="side pin" style="width:30%">
               <video src="videos/rocket-burn.mp4" autoplay muted loop playsinline aria-label="Rocket engine static burn"></video>
             </figure>
@@ -518,7 +531,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img src="images/NucFusor.png" alt="Farnsworth fusor glowing" />
+            <figure class="main-pin pin">
+              <img src="images/NucFusor.png" alt="Farnsworth fusor glowing" />
+            </figure>
           </div>
           <div>
             <h3>Nuclear Fusor</h3>
@@ -533,7 +548,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img src="images/VexRobot.jpg" alt="VEX competition robot" />
+            <figure class="main-pin pin">
+              <img src="images/VexRobot.jpg" alt="VEX competition robot" />
+            </figure>
           </div>
           <div>
             <h3>VEX Competitive Robot</h3>
@@ -548,7 +565,9 @@
 
         <article class="proj">
           <div class="proj-media">
-            <img src="images/VideoGameDeer.png" alt="Open world deer game screenshot" />
+            <figure class="main-pin pin">
+              <img src="images/VideoGameDeer.png" alt="Open world deer game screenshot" />
+            </figure>
           </div>
           <div>
             <h3>Open World Video Game</h3>
@@ -630,7 +649,7 @@
     const closeLb = () => { lb.hidden = true; lb.innerHTML = ''; };
     lb.addEventListener('click', closeLb);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
-    document.querySelectorAll('.proj-media > img, .cad-panel img, .plate img, .bh img, .final img, .ver img, .qc img').forEach(el => {
+    document.querySelectorAll('.main-pin img, .cad-panel img, .plate img, .bh img, .final img, .ver img, .qc img').forEach(el => {
       el.style.cursor = 'zoom-in';
       el.addEventListener('click', () => {
         const big = el.cloneNode();
