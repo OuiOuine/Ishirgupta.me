@@ -77,14 +77,29 @@
     .proj-media .side { position: absolute; width: 44%; right: 0; bottom: 0; z-index: 2; margin: 0; rotate: 2deg; transition: rotate .3s, scale .3s; }
     .proj:nth-child(even) .proj-media .side { right: auto; left: 0; rotate: -2deg; }
     .proj-media .side:hover { rotate: 0deg; scale: 1.02; }
-    .side video, .side img, video.side { width: 100%; border: 4px solid var(--card); border-radius: 10px; background: var(--card); box-shadow: var(--shadow); }
+    .side video, .side img { width: 100%; border: 4px solid var(--card); border-radius: 10px; background: var(--card); box-shadow: var(--shadow); }
 
-    /* A strip of tape on pinned figures */
-    figure.side::before, .ver::before, .intro figure::before {
-      content: ''; position: absolute; top: -8px; left: 50%; translate: -50% 0;
-      width: 70px; height: 20px; background: color-mix(in srgb, var(--accent) 35%, transparent);
-      rotate: -3deg; z-index: 4;
+    /* Masking tape holding each pinned photo/video to the page (add class "pin" to a figure) */
+    .pin { position: relative; }
+    .pin::before {
+      content: ''; position: absolute; top: -12px; left: 50%; translate: -50% 0; rotate: -4deg; z-index: 4;
+      width: 88px; height: 26px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px),
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.06)),
+        rgba(226, 214, 186, .78);
+      /* torn, zig-zag ends */
+      clip-path: polygon(2% 0, 97% 0, 99% 8%, 96.5% 15%, 100% 23%, 98% 31%, 95.5% 38%, 99% 47%, 97% 54%, 100% 63%,
+                         96% 71%, 98.5% 80%, 95.5% 88%, 99% 95%, 97.5% 100%,
+                         3% 100%, 1% 93%, 4% 86%, 0.5% 77%, 3.5% 69%, 1% 60%, 4.5% 52%, 0 44%, 2.5% 36%, 0.5% 27%, 4% 19%, 1.5% 9%);
     }
+    /* Vary the angle and position so the tape doesn't look stamped on */
+    .proj:nth-child(even) .pin::before { rotate: 3deg; }
+    .side.pin::before { left: 38%; }
+    .proj:nth-child(even) .side.pin::before { left: 62%; }
+    .ver.v2::before { rotate: 6deg; left: 55%; }
+    .ver.proto-v::before { rotate: -2deg; width: 70px; }
+    .intro .pin::before { rotate: 2deg; left: 46%; width: 104px; }
 
     /* Labels sitting on top of pinned media */
     .side figcaption, .ver figcaption { position: absolute; top: 12px; left: 12px; z-index: 3; background: var(--accent); color: #fff; font-size: .74rem; font-weight: 600; line-height: 1.3; padding: .15rem .45rem; border-radius: 4px; }
@@ -150,7 +165,8 @@
     /* ── Thalassa ── */
     .proj.proj-auv { align-items: center; }
     .proj-auv .proj-media { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-bottom: 0; }
-    .proj-auv .proj-media > video { grid-column: 1 / 11; grid-row: 1; width: 100%; border-radius: 10px; box-shadow: var(--shadow); rotate: -1deg; }
+    .proj-auv .auv-render { grid-column: 1 / 11; grid-row: 1; rotate: -1deg; }
+    .proj-auv .auv-render video { width: 100%; border-radius: 10px; box-shadow: var(--shadow); }
     .proj-auv .proj-media .final { position: relative; grid-column: 3 / 13; grid-row: 2; width: 100%; margin-top: -2.5rem; right: auto; left: auto; bottom: auto; }
 
     /* Breakdown cards (Thalassa battery hull and the intake) */
@@ -226,7 +242,7 @@
         <p>I'm a mechanical engineering student at Purdue. I like to build things that move.</p>
         <p>Here's some of what I've worked on. My resume is <a href="resume.html">here</a>.</p>
       </div>
-      <figure>
+      <figure class="pin">
         <video src="videos/timelapse-friends.mp4" autoplay muted loop playsinline aria-label="Timelapse of building with friends"></video>
         <figcaption>timelapse of a late build night...</figcaption>
       </figure>
@@ -242,7 +258,7 @@
         <article class="proj proj-quad">
           <div class="proj-media">
             <img src="images/quad-main.jpg" alt="The 3D-printed quadruped robot standing on a rug" />
-            <figure class="side walk">
+            <figure class="side walk pin">
               <video src="videos/quad-walking.mp4" autoplay muted loop playsinline aria-label="The quadruped walking across the floor"></video>
               <figcaption>Walking</figcaption>
             </figure>
@@ -273,7 +289,7 @@
         <article class="proj proj-arm">
           <div class="proj-media">
             <img src="images/FETTUCINEFinal-web.jpg" alt="F.E.T.T.U.C.C.I.N.E cable-driven robotic arm on its motor base" />
-            <figure class="side proto">
+            <figure class="side proto pin">
               <video src="videos/arm-moving.mp4" autoplay muted loop playsinline aria-label="Early prototype of the arm moving"></video>
               <figcaption>Early prototype</figcaption>
             </figure>
@@ -344,8 +360,10 @@
 
         <article class="proj proj-auv">
           <div class="proj-media">
-            <video src="videos/thalassa-auv.mp4" autoplay muted loop playsinline aria-label="Render of the full Thalassa AUV"></video>
-            <figure class="side final">
+            <figure class="auv-render pin">
+              <video src="videos/thalassa-auv.mp4" autoplay muted loop playsinline aria-label="Render of the full Thalassa AUV"></video>
+            </figure>
+            <figure class="side final pin">
               <img src="images/thalassa-battery-built.jpg" alt="The assembled modular Li-ion battery hull" />
               <figcaption>The final build</figcaption>
             </figure>
@@ -387,15 +405,15 @@
 
         <article class="proj proj-intake">
           <div class="proj-media">
-            <figure class="ver v1">
+            <figure class="ver v1 pin">
               <img src="images/intake-v1.jpg" alt="Intake V1 on the workbench" />
               <figcaption>V1</figcaption>
             </figure>
-            <figure class="ver v2">
+            <figure class="ver v2 pin">
               <img src="images/intake-v2-robot.jpg" alt="Intake V2 mounted on the robot, with yellow balls on the field" />
               <figcaption>V2 on the robot</figcaption>
             </figure>
-            <figure class="ver proto-v">
+            <figure class="ver proto-v pin">
               <video src="videos/intake-prototype.mp4" autoplay muted loop playsinline aria-label="Early intake prototype semi-working on the field"></video>
             </figure>
             <p class="vid-cap">Early prototype, semi-working. The robot is also browning out here after a lot of late-night testing.</p>
@@ -433,7 +451,9 @@
         <article class="proj">
           <div class="proj-media">
             <img class="portrait" src="images/launcher-cad.jpg" alt="CAD of the flywheel-based ball shooter" />
-            <video class="side" src="videos/launcher-prototype.mp4" autoplay muted loop playsinline aria-label="Prototype shooter launching a ball" style="width:50%"></video>
+            <figure class="side pin" style="width:50%">
+              <video src="videos/launcher-prototype.mp4" autoplay muted loop playsinline aria-label="Prototype shooter launching a ball"></video>
+            </figure>
           </div>
           <div>
             <h3>FIRST Robotics Ball Shooter</h3>
@@ -448,7 +468,9 @@
         <article class="proj">
           <div class="proj-media">
             <img src="images/DriveTrainLight.jpg" alt="FRC swerve drivetrain" />
-            <video class="side" src="videos/drivetrain.mp4" autoplay muted loop playsinline aria-label="Swerve drivetrain driving on the field" style="width:50%"></video>
+            <figure class="side pin" style="width:50%">
+              <video src="videos/drivetrain.mp4" autoplay muted loop playsinline aria-label="Swerve drivetrain driving on the field"></video>
+            </figure>
           </div>
           <div>
             <h3>FIRST Robotics Drivetrain</h3>
@@ -479,7 +501,9 @@
         <article class="proj">
           <div class="proj-media">
             <img src="images/rocketEngine.png" alt="PVC rocket engine test" />
-            <video class="side" src="videos/rocket-burn.mp4" autoplay muted loop playsinline aria-label="Rocket engine static burn" style="width:30%"></video>
+            <figure class="side pin" style="width:30%">
+              <video src="videos/rocket-burn.mp4" autoplay muted loop playsinline aria-label="Rocket engine static burn"></video>
+            </figure>
           </div>
           <div>
             <h3>PVC Rocket Engine</h3>
