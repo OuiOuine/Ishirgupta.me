@@ -47,12 +47,12 @@
     .links { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; font-size: .95rem; align-items: baseline; }
 
     /* ── Intro ── */
-    .intro .wrap { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: clamp(2rem, 4vw, 3rem); align-items: end; padding-block: 3rem 0; }
+    .intro .wrap { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: clamp(2rem, 4vw, 3rem); align-items: end; padding-block: 3rem 1.5rem; }
     .intro h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; margin-bottom: 1.1rem; }
     .intro h1 .hl { color: var(--accent); }
     .intro p { max-width: 36ch; }
     .intro p + p { margin-top: .8rem; }
-    .intro figure { position: relative; rotate: -1.5deg; }
+    .intro figure { position: relative; rotate: -1.5deg; translate: 0 3rem; }
     .intro video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; scale: -1 1; border: 4px solid var(--card); border-radius: 10px; box-shadow: var(--shadow); background: var(--card); }
     .intro figcaption { margin-top: .5rem; }
 
@@ -213,6 +213,8 @@
     /* ── Phones / small screens ── */
     @media (max-width: 820px) {
       .intro .wrap, .proj { grid-template-columns: 1fr; }
+      .intro figure { translate: none; }
+      .intro .wrap { padding-bottom: 0; }
       .proj:nth-child(even) .proj-media { order: 0; }
       .proj-extra, .bh { grid-template-columns: 1fr; }
       .qc-row { grid-template-columns: 1fr 1fr; }
