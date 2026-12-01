@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Ishir Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Same colors as the homepage */
+    :root {
+      --bg: #121211;
+      --card: #1b1a18;
+      --text: #ece7dc;
+      --gray: #a39c8f;
+      --line: #2d2b27;
+      --accent: #ff7a2e;
+      --link: #ff8f4d;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.45);
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1, h2, h3, .name { font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif; font-weight: 600; }
+    a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 32px); }
+
+    /* ── Header ── */
+    header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+    .name { font-size: 1.2rem; color: var(--text); text-decoration: none; }
+    .links { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; font-size: .95rem; }
+
+    /* ── Intro ── */
+    .intro { padding-block: 3rem 1.5rem; }
+    .intro h1 { font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; margin-bottom: .75rem; }
+    .intro p { color: var(--gray); }
+    .intro p + p { margin-top: .4rem; }
+
+    /* ── Sections ── */
+    section.block .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 1rem 2.5rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+    section.block h2 { font-size: 1.5rem; color: var(--accent); line-height: 1.2; }
+
+    .entries { display: grid; gap: 1.75rem; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .1rem 1rem; }
+    .entry h3 { font-size: 1.3rem; line-height: 1.25; }
+    .when { color: var(--link); font-size: .92rem; white-space: nowrap; }
+    .where { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .1rem 1rem; color: var(--gray); font-size: .95rem; }
+    .entry ul { margin-top: .5rem; padding-left: 1.15rem; display: grid; gap: .3rem; }
+    .entry li { color: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+    .entry li::marker { color: var(--accent); }
+    .tools { margin-top: .2rem; font-size: .92rem; color: var(--link); }
+
+    .skills { display: grid; gap: .6rem; }
+    .skills div { display: grid; grid-template-columns: 170px 1fr; gap: .25rem 1rem; }
+    .skills dt { font-weight: 600; }
+    .skills dd { color: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); font-size: .92rem; }
+    footer .links { font-size: .92rem; }
+
+    @media (max-width: 720px) {
+      section.block .wrap { grid-template-columns: 1fr; }
+      .skills div { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Ishir Gupta</a>
+      <ul class="links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="https://www.linkedin.com/in/ishirgupta/" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/OuiOuine" target="_blank">GitHub</a></li>
+        <li><a href="https://x.com/IshirTheFish" target="_blank">X</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <h1>Resume</h1>
+      <p><a href="mailto:ishir.gup@gmail.com">ishir.gup@gmail.com</a>, West Lafayette, IN</p>
+      <p>You can also <a href="IshirGupta_CV.pdf" target="_blank">download it as a PDF</a>.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="entries">
+        <div class="entry">
+          <div class="entry-head"><h3>Purdue University</h3><span class="when">Aug 2026 – May 2030</span></div>
+          <div class="where"><span>Bachelor of Mechanical Engineering</span><span>West Lafayette, IN</span></div>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>Saratoga High School</h3><span class="when">Aug 2022 – May 2026</span></div>
+          <div class="where"><span>GPA: 3.88 unweighted, 4.36 weighted</span><span>Saratoga, CA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="entries">
+        <div class="entry">
+          <div class="entry-head"><h3>Purdue Electric Racing, Thermals Engineer</h3><span class="when">Sep 2026 – present</span></div>
+          <div class="where"><span>Purdue University</span><span>West Lafayette, IN</span></div>
+          <ul>
+            <li>Developing the thermal cooling system for Purdue's electric formula race car</li>
+            <li>Applying heat-transfer and fluid-flow principles to build numerical models that evaluate cooling-system performance</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>AUV Hardware Systems Intern</h3><span class="when">Jun 2025 – Oct 2025</span></div>
+          <div class="where"><span>Thalassa Robotics</span><span>San Francisco, CA</span></div>
+          <ul>
+            <li>Co-designed an autonomous underwater vehicle for maritime hazard analysis in a startup team</li>
+            <li>Engineered a ballast system withstanding 25,000 lbs of oceanic pressure at operating depth</li>
+            <li>Designed and manufactured a modular battery hull of 364 Li-ion cells for efficient energy density and center of gravity</li>
+            <li>Led hardware reviews across a 6-person team, aligning the ballast, battery and pressure-hull subsystems</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>Microgrids Research Intern</h3><span class="when">Jun 2025 – Aug 2025</span></div>
+          <div class="where"><span>UC Santa Cruz</span><span>Santa Cruz, CA</span></div>
+          <ul>
+            <li>Modeled a 3-generator autonomous AC microgrid (grid-forming, grid-supporting and grid-feeding inverters) at a constant 50 Hz in MATLAB/Simulink, based on published IEEE microgrid research</li>
+            <li>Implemented Proportional-Resonant voltage/current control for the inverter loops to track sinusoidal AC references without steady-state error</li>
+            <li>Presented grid-forming/grid-supporting microgrid control findings to UCSC research faculty</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>FRC Hardware and CAD Lead</h3><span class="when">Aug 2022 – Jun 2026</span></div>
+          <div class="where"><span>Saratoga High School</span><span>Saratoga, CA</span></div>
+          <ul>
+            <li>Led design of a swerve drivetrain, a flywheel-based 20" ball shooter and a 6" ball intake</li>
+            <li>Modeled assemblies in SolidWorks and ran FEA simulations to validate structural and drivetrain components</li>
+            <li>Drove the robot to 2025 Silicon Valley and Contra Costa Regional wins and the 2023 FIRST Championship Division Finals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="entries">
+        <div class="entry">
+          <div class="entry-head"><h3>F.E.T.T.U.C.C.I.N.E.</h3><span class="when">Aug 2024 – present</span></div>
+          <p class="tools">SolidWorks, Onshape, OrcaSlicer, Arduino, C++, Excel, Git</p>
+          <ul>
+            <li>Engineered a 4-cable continuum actuation system achieving 150° omnidirectional bend and 360° radial freedom, targeting assistive-device applications</li>
+            <li>Built and iterated 2 prototypes to secure grant funding; designed and 3D printed the final arm in SolidWorks</li>
+            <li>Developed Arduino/C++ joystick-to-motor control mapping for real-time operation</li>
+            <li>Validated assistive-device viability: 3.5–5 mm positioning precision (ISO 9283) across 0.42–1.26 lb payloads</li>
+            <li>Won the $1,000 Medici Grant from the 1517 Fund and a Synopsys Science Fair Honorable Mention; submitted to Regeneron STS</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>Farnsworth Fusion Reactor</h3><span class="when">Aug 2024</span></div>
+          <p class="tools">Arduino, C++, MATLAB, Git</p>
+          <ul>
+            <li>Built electrical systems for a tabletop Farnsworth fusor achieving visible plasma generation</li>
+            <li>Soldered transformer connections and wired a custom battery pack for the power system</li>
+            <li>Contributed electrical implementation to a fusor built with Claude Sonnet 3.5+; the project reached 3M+ views on X</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Technical skills</h2>
+      <dl class="skills">
+        <div><dt>Mechanical</dt><dd>SolidWorks, Autodesk Fusion, Onshape, Cura, OrcaSlicer</dd></div>
+        <div><dt>Software / Electrical</dt><dd>Python, Java, HTML, C, Arduino, MATLAB Simulink, Unity, Excel</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Email me at <a href="mailto:ishir.gup@gmail.com">ishir.gup@gmail.com</a></span>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/ishirgupta/" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/OuiOuine" target="_blank">GitHub</a></li>
+        <li><a href="https://x.com/IshirTheFish" target="_blank">X</a></li>
+        <li><a href="index.html">Projects</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
